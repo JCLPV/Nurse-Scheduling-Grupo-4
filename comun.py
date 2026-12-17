@@ -9,7 +9,10 @@ cambia la linea del import por:
     from nurse_schedulingV3 import build_bqm, evaluar
 El modelo es el mismo en las dos, asi que los resultados de la mejora 3 no cambian.
 """
-from nurse_schedulingV2 import build_bqm, evaluar
+try:
+    from nurse_schedulingV3 import build_bqm, evaluar
+except ImportError:
+    from nurse_schedulingV2 import build_bqm, evaluar
 
 # Valores comunes del grupo
 LAM = 1.3
